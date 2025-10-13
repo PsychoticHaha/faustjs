@@ -1,0 +1,18 @@
+pipelines:
+  branches:
+    publish:
+      - step:
+          name: Publishing packages
+          image: node:current
+          caches:
+            - node-modules
+          artifacts:
+            - packages/*/dist/*
+          script:
+            - npm install
+            - npm run build
+            - echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc # Use the NPM token
+            - npm run release # Publish the packages
+definitions:
+  caches:
+    node-modules: node_modules

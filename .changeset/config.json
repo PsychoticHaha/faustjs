@@ -3,14 +3,14 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "linked": [
-    ["@faustwp/core", "@faustwp/cli"]
+    ["@fulldigits-dev/faustwp-core", "@fulldigits-dev/faustwp-cli"]
   ],
   "privatePackages": {
     "version": true,
     "tag": true
   },
   "access": "public",
-  "baseBranch": "canary",
+  "baseBranch": "publish",
   "updateInternalDependencies": "patch",
   "ignore": [
     "@faustwp/getting-started-example"

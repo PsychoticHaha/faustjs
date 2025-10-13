@@ -1,5 +1,5 @@
 {
-	"name": "@faustwp/cli",
+	"name": "@fulldigits-dev/faustwp-cli",
 	"version": "3.3.1",
 	"description": "This modules provides a CLI to develop, build, and serve your Faust apps",
 	"main": "dist/index.js",

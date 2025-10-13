@@ -37,7 +37,7 @@ const windowApolloState =
 let apolloClient: ApolloClient<NormalizedCacheObject> | undefined;
 let apolloAuthClient: ApolloClient<NormalizedCacheObject> | undefined;
 
-export function createApolloClient(authenticated = false) {
+export function createApolloClient(authenticated = false, endpoint: string | null = null) {
 	const { possibleTypes, usePersistedQueries, useGETForQueries } = getConfig();
 
 	let inMemoryCacheObject: InMemoryCacheConfig = {
@@ -66,7 +66,7 @@ export function createApolloClient(authenticated = false) {
 	let linkChain = ApolloLink.from([
 		new ErrorLoggingLink(),
 		createHttpLink({
-			uri: getGraphqlEndpoint(),
+			uri: endpoint || getGraphqlEndpoint(),
 			/**
 			 * Only add this option if usePersistedQueries is not set/false.
 			 * When persisted queries is enabled and this flag and useGETForHashedQueries
@@ -118,9 +118,9 @@ export function createApolloClient(authenticated = false) {
 	return new ApolloClient(apolloClientOptions);
 }
 
-export function getApolloClient(initialState = null) {
+export function getApolloClient(initialState = null, endpoint: string | null = null) {
 	// eslint-disable-next-line @typescript-eslint/naming-convention, no-underscore-dangle
-	const _apolloClient = apolloClient ?? createApolloClient();
+	const _apolloClient = apolloClient ?? createApolloClient(false, endpoint ?? null );
 
 	// If your page has Next.js data fetching methods that use Apollo Client, the initial state
 	// gets hydrated here

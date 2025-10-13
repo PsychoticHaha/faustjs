@@ -43,7 +43,8 @@ export function WordPressTemplateInternal(
 		seedNode: SeedNode;
 		isPreview: boolean;
 		isAuthenticated: boolean | null;
-		loading: boolean;
+    loading: boolean;
+    predefinedTemplate?: string;
 		setLoading: (loading: boolean) => void;
 	},
 ) {
@@ -60,9 +61,10 @@ export function WordPressTemplateInternal(
 		__TEMPLATE_QUERY_DATA__: templateQueryDataProp,
 		loading,
 		setLoading,
-		...wordpressTemplateProps
+    predefinedTemplate,
+    ...wordpressTemplateProps
 	} = props;
-	const template = getTemplate(seedNode, templates);
+	const template = templates[predefinedTemplate as string] || getTemplate(seedNode, templates);
 	const [data, setData] = useState<any | null>(templateQueryDataProp);
 	const { setQueries } = useContext(FaustContext) || {};
 

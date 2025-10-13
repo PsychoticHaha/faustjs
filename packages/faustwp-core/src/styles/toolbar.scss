@@ -1,7 +1,7 @@
 // WordPress core styles.
-@import 'wpcore/admin-bar';
-@import 'wpcore/dashicons';
+@use 'wpcore/admin-bar';
+@use 'wpcore/dashicons';
 
 // Faust styles.
-@import 'loaders';
-@import 'body-classes';
+@use 'loaders';
+@use 'body-classes';

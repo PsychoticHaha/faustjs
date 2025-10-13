@@ -1,16 +1,16 @@
 // eslint-disable-next-line import/extensions
-import { print } from '@apollo/client/utilities';
-import type { DocumentNode } from 'graphql';
+import { print, type DocumentNode } from 'graphql';
 import { sha256 } from 'js-sha256';
 import { GetServerSidePropsContext, GetStaticPropsContext } from 'next';
 import { addApolloState, getApolloClient } from './client.js';
 import { FaustTemplateProps } from './components/WordPressTemplate.js';
 import { getConfig } from './config/index.js';
 import { getPossibleTemplates, getTemplate } from './getTemplate.js';
-import { SEED_QUERY, SeedNode } from './queries/seedQuery.js';
+import { SEED_QUERY, SEED_QUERY_WITH_LANGUAGE, SeedNode } from './queries/seedQuery.js';
 import { debugLog, infoLog } from './utils/log.js';
 import { hooks } from './wpHooks/index.js';
 import { FaustQueries } from './store/FaustContext.js';
+import { hasPolylang } from "./utils/hasPolylang.js";
 
 export const DEFAULT_ISR_REVALIDATE = 60 * 15; // 15 minutes
 
@@ -90,9 +90,13 @@ export async function getWordPressProps(
 		throw new Error('Templates are required. Please add them to your config.');
 	}
 
-	const { ctx, props, revalidate, extra } = options;
+  const { ctx, props, revalidate, extra } = options;
+  const graphqlEndpoint: string | null | undefined = options?.props?.graphqlEndpoint as string || null;
+  // Predefined template is used to override the template for a specific page. for example, if you want to use a specific template for the frontpage.
+  const predefinedTemplate = (options?.props?.predefinedTemplate || null) as string | null | undefined;
+  const currentLocale = (options?.props?.currentLocale ?? ctx.locale) || null;
 
-	const client = getApolloClient();
+	const client = getApolloClient(null, graphqlEndpoint);
 
 	let resolvedUrl = null;
 	if (!isSSR(ctx)) {
@@ -119,7 +123,14 @@ export async function getWordPressProps(
 		return createNotFound(ctx, revalidate);
 	}
 
-	const seedQuery = hooks.applyFilters('seedQueryDocumentNode', SEED_QUERY, {
+  const isPolylangActive = await hasPolylang();
+  let seedNodeQuery = SEED_QUERY;
+
+  if (isPolylangActive) {
+    seedNodeQuery = SEED_QUERY_WITH_LANGUAGE;
+  }
+
+	const seedQuery = hooks.applyFilters('seedQueryDocumentNode', seedNodeQuery, {
 		resolvedUrl,
 	}) as DocumentNode;
 
@@ -129,7 +140,7 @@ export async function getWordPressProps(
 	});
 
 	// Since previews only work for client side, we only need to handle nodeByUri instead of both that and contentNode.
-	const seedNode = seedQueryRes?.data?.nodeByUri as SeedNode;
+  const seedNode = seedQueryRes?.data?.nodeByUri as SeedNode;
 
 	debugLog(`Seed Node for resolved url: "${resolvedUrl}": `, seedNode);
 
@@ -137,12 +148,19 @@ export async function getWordPressProps(
 		return createNotFound(ctx, revalidate);
 	}
 
+  const languageSlug = seedNode?.language?.slug;
+  
+  if (languageSlug && languageSlug !== currentLocale) {
+    infoLog(`Seed Node language slug "${languageSlug}" does not match current locale "${currentLocale}".`);
+    return createNotFound(ctx, revalidate);
+  }
+
 	infoLog(
 		`Possible templates for resolved url: "${resolvedUrl}":`,
 		getPossibleTemplates(seedNode),
 	);
 
-	const template = getTemplate(seedNode, templates);
+  const template = templates[predefinedTemplate as string] || getTemplate(seedNode, templates);
 
 	if (!template) {
 		return createNotFound(ctx, revalidate);
@@ -160,7 +178,7 @@ export async function getWordPressProps(
 				seedNode,
 				{
 					asPreview: false,
-					locale: ctx.locale,
+					locale: currentLocale as string,
 				},
 				extra,
 		  )

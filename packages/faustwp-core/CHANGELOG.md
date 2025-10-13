@@ -1,28 +1,18 @@
 # @faustwp/core
-
-## 3.3.2
-
-### Patch Changes
-
-- b5c208f: #2181 - Sanitize URL in cookie key to make it RFC 6265 sec 4.1.1 compliant.
+## 3.4.1
+### Minor version change
+- b061ef1: feat: add language key check on Page post type
 
 ## 3.3.1
-
-### Patch Changes
-
-- afb25f4: Updated glob to version 10.4.5
+### Patch changes
+- 7c486ed: fix: use currentLocale from props in getWordPressProps function if present
 
 ## 3.3.0
+### Minor version change
 
-### Minor Changes
-
-- 5e1dfb4: Updated cookie package to 0.0.7
-
-## 3.2.6
-
-### Patch Changes
-
-- 59953b9: chore: Updating next to version 15 to fix security issue
+- 2343aa0: feat: turn faustwp-core into a standalone package
+- 6792302: feat: update getWordPressProps and apollo client used by Faust
+- 19fd30c: feat: add predefinedTemplate variable to override the possible templates feature with a specific template declared in FaustConfigs
 
 ## 3.2.4
 

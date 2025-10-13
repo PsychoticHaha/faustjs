@@ -21,7 +21,11 @@ export interface SeedNode {
 	template?: {
 		templateName?: string;
 	};
-	userId?: number;
+  userId?: number;
+  language?: {
+    code?: string;
+    slug?: string;
+  }
 }
 
 export const SEED_QUERY = gql`
@@ -78,6 +82,93 @@ export const SEED_QUERY = gql`
 
 	fragment Page on Page {
 		isFrontPage
+		isPostsPage
+	}
+
+	fragment TermNode on TermNode {
+		isTermNode
+		slug
+		taxonomyName
+	}
+
+	fragment ContentNode on ContentNode {
+		isContentNode
+		slug
+		contentType {
+			node {
+				name
+			}
+		}
+		template {
+			templateName
+		}
+	}
+
+	fragment User on User {
+		name
+		userId
+		databaseId
+	}
+`;
+
+export const SEED_QUERY_WITH_LANGUAGE = gql`
+  query GetSeedNodeWithLanguage(
+    $id: ID! = 0
+    $uri: String! = ""
+    $asPreview: Boolean = false
+  ) {
+    ... on RootQuery @skip(if: $asPreview) {
+      nodeByUri(uri: $uri) {
+        __typename
+        ...GetNodeWithLanguage
+      }
+    }
+    ... on RootQuery @include(if: $asPreview) {
+      contentNode(id: $id, idType: DATABASE_ID, asPreview: true) {
+        __typename
+        ...GetNodeWithLanguage
+      }
+    }
+  }
+  
+  fragment GetNodeWithLanguage on UniformResourceIdentifiable {
+		__typename
+		uri
+		id
+		...DatabaseIdentifier
+		...ContentType
+		...User
+		...TermNode
+		...ContentNode
+		...MediaItem
+		...PageWithLanguage
+	}
+
+  fragment PageWithLanguage on Page {
+		isFrontPage
+		isPostsPage
+    language {
+      code
+      slug
+    }
+	}
+
+	fragment DatabaseIdentifier on DatabaseIdentifier {
+		databaseId
+	}
+
+	fragment MediaItem on MediaItem {
+		id
+		mimeType
+	}
+
+	fragment ContentType on ContentType {
+		name
+		isFrontPage
+
+		# This is currently broken. The home page (blog page) can not be
+		# resolved when set to a custom page until the below issue is resolved.
+		# Link: https://github.com/wp-graphql/wp-graphql/issues/2514
 		isPostsPage
 	}
 
