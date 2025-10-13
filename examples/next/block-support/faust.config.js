@@ -1,9 +1,9 @@
-import { setConfig } from '@faustwp/core';
+import { setConfig } from '@fulldigits-dev/faustwp-core';
 import templates from './wp-templates';
 import possibleTypes from './possibleTypes.json';
 
 /**
- * @type {import('@faustwp/core').FaustConfig}
+ * @type {import('@fulldigits-dev/faustwp-core').FaustConfig}
  **/
 export default setConfig({
   templates,

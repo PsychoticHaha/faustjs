@@ -32,10 +32,10 @@ export function sanitizePackageJsonVersion(_version: string | undefined) {
 export function printFaustVersion(): void {
 	const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 	const coreVersion = sanitizePackageJsonVersion(
-		packageJson?.dependencies?.['@faustwp/core'] as string | undefined,
+		packageJson?.dependencies?.['@fulldigits-dev/faustwp-core'] as string | undefined,
 	);
 	const cliVersion = sanitizePackageJsonVersion(
-		packageJson?.dependencies?.['@faustwp/cli'] as string | undefined,
+		packageJson?.dependencies?.['@fulldigits-dev/faustwp-cli'] as string | undefined,
 	);
 	// eslint-disable-next-line
 	infoLog(`Faust.js v${coreVersion || 'unknown'}`);

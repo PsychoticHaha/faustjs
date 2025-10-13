@@ -1,4 +1,4 @@
-const { withFaust, getWpHostname } = require('@faustwp/core');
+const { withFaust, getWpHostname } = require('@fulldigits-dev/faustwp-core');
 const { createSecureHeaders } = require('next-secure-headers');
 
 /**

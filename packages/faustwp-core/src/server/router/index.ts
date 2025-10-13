@@ -14,7 +14,7 @@ import {
  * @example ```ts
  * // filename: pages/api/faust/[[...route]].ts
  * import 'faust.config';
- * import { apiRouter } from '@faustwp-core/api';
+ * import { apiRouter } from '@fulldigits-dev/faustwp-core/api';
  *
  * export default apiRouter;
  * ```

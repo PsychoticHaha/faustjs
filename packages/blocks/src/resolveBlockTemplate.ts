@@ -1,4 +1,4 @@
-import { hooks } from '@faustwp/core';
+import { hooks } from '@fulldigits-dev/faustwp-core';
 import DefaultBlock from './components/DefaultBlock.js';
 import { WordPressBlock } from './components/WordPressBlocksProvider.js';
 import { ContentBlock } from './components/WordPressBlocksViewer.js';

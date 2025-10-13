@@ -24,16 +24,16 @@ export const marshallTelemetryData = (command: string) => {
 
 	const telemetryData: TelemetryData = {
 		node_faustwp_core_version: sanitizePackageJsonVersion(
-			packageJson?.dependencies?.['@faustwp/core'] as string | undefined,
+			packageJson?.dependencies?.['@fulldigits-dev/faustwp-core'] as string | undefined,
 		),
 		node_faustwp_cli_version: sanitizePackageJsonVersion(
-			packageJson?.dependencies?.['@faustwp/cli'] as string | undefined,
+			packageJson?.dependencies?.['@fulldigits-dev/faustwp-cli'] as string | undefined,
 		),
 		node_faustwp_blocks_version: sanitizePackageJsonVersion(
-			packageJson?.dependencies?.['@faustwp/blocks'] as string | undefined,
+			packageJson?.dependencies?.['@fulldigits-dev/faustwp-blocks'] as string | undefined,
 		),
 		node_faustwp_block_editor_utils_version: sanitizePackageJsonVersion(
-			packageJson?.devDependencies?.['@faustwp/block-editor-utils'] as
+			packageJson?.devDependencies?.['@fulldigits-dev/faustwp-block-editor-utils'] as
 				| string
 				| undefined,
 		),
