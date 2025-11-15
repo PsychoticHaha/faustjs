@@ -1,4 +1,9 @@
 # @faustwp/core
+### Patch Changes
+- 38101b7 : feat: update token validation for preview mode to support multisite wordpress by providing custom site-url through a custom HTTP Header
+
+Description: Added optional `siteUrl` overrides to the OAuth token exchange so multisite setups can direct `/api/faust/auth/token` requests to the correct WordPress backend per request via the `x-backend-url` header.
+
 ## 3.4.1
 ### Minor version change
 - b061ef1: feat: add language key check on Page post type
