@@ -7,6 +7,17 @@ import { warnLog } from '../../utils/index.js';
 import { getWpSecret } from '../../lib/getWpSecret.js';
 import { getWpUrl } from '../../lib/getWpUrl.js';
 
+/**
+ * Options for configuring OAuth requests.
+ */
+export interface OAuthOptions {
+	/**
+	 * Optional WordPress site URL override. When provided it is used instead of
+	 * the global `getWpUrl()` value, allowing per-request multisite backends.
+	 */
+	siteUrl?: string;
+}
+
 export type OAuthTokenResponse =
 	| OAuthTokens
 	| { error: boolean; response: Response; result: any };
@@ -23,18 +34,42 @@ export class OAuth {
 
 	private tokenKey: string;
 
-	constructor(cookies: Cookies) {
+	private siteUrl: string;
+
+	/**
+	 * Initializes a new OAuth helper with the provided cookie store and
+	 * optional site URL override.
+	 */
+	constructor(cookies: Cookies, options?: OAuthOptions) {
 		this.cookies = cookies;
-		this.tokenKey = `${getWpUrl().replace(
+		this.siteUrl = this.normalizeSiteUrl(options?.siteUrl ?? getWpUrl());
+		this.tokenKey = `${this.siteUrl.replace(
 			/[^!#$%&'*+\-.^_`|~0-9A-Za-z]/g,
 			'',
 		)}-rt`; // Sanitize URL to make cookie key RFC 6265 sec 4.1.1 compliant.
 	}
 
+	/**
+	 * Normalizes a site URL by parsing it and removing trailing slashes. Falls
+	 * back to a simple trim when URL parsing fails.
+	 */
+	private normalizeSiteUrl(url: string): string {
+		try {
+			const parsed = new URL(url);
+			return `${parsed.origin}${parsed.pathname.replace(/\/$/, '')}`;
+		} catch (error) {
+			return url.replace(/\/$/, '');
+		}
+	}
+
+	/** Returns the refresh token from the cookie jar, if present. */
 	public getRefreshToken(): string | undefined {
 		return this.cookies.getCookie(this.tokenKey);
 	}
 
+	/**
+	 * Stores the refresh token cookie or clears it when the token is empty.
+	 */
 	public setRefreshToken(token?: string, expires?: number): void {
 		if (!isString(token) || token.length === 0) {
 			this.cookies.removeCookie(this.tokenKey);
@@ -58,8 +93,11 @@ export class OAuth {
 		});
 	}
 
+	/**
+	 * Exchanges an authorization code or refresh token for new OAuth tokens.
+	 */
 	public async fetch(code?: string): Promise<OAuthTokenResponse> {
-		const wpUrl = getWpUrl();
+		const wpUrl = this.siteUrl || getWpUrl();
 		const apiClientSecret = getWpSecret();
 
 		if (!apiClientSecret) {

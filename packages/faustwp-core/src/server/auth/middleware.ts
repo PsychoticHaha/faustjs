@@ -4,6 +4,34 @@ import { errorLog, getQueryParam } from '../../utils/index.js';
 import { Cookies } from './cookie.js';
 import { OAuth } from './token.js';
 
+const BACKEND_HEADER = 'x-backend-url';
+
+/** Returns the first header value when a header may be array or string. */
+const firstHeaderValue = (value?: string | string[]): string | undefined => {
+	if (Array.isArray(value)) {
+		return value[0];
+	}
+	return value;
+};
+
+/**
+ * Reads the backend override header and returns a normalized URL origin/path
+ * pair when valid. This allows multisite requests to target the correct site.
+ */
+const resolveBackendOverride = (req: IncomingMessage): string | undefined => {
+	const raw = firstHeaderValue(req.headers[BACKEND_HEADER] as string | string[] | undefined);
+	if (!raw) {
+		return undefined;
+	}
+
+	try {
+		const parsed = new URL(raw);
+		return `${parsed.origin}${parsed.pathname.replace(/\/$/, '')}`;
+	} catch (error) {
+		return undefined;
+	}
+};
+
 export interface AuthorizeResponse {
 	accessToken: string;
 	accessTokenExpiration: number;
@@ -14,8 +42,8 @@ export interface AuthorizeResponse {
 /**
  * A Node handler for processing incoming requests to exchange an Authorization Code
  * for an Access Token using the WordPress API. Once the code is exchanged, this
- * handler stores the Access Token on the cookie and redirects to the frontend.
- *
+ * handler stores the Access Token on the cookie (HTTP-only) and redirects to the frontend.
+ * 
  * @param {IncomingMessage} req
  * @param {ServerResponse} res
  *
@@ -27,7 +55,10 @@ export async function authorizeHandler(
 ): Promise<void> {
 	const url = req.url as string;
 	const code = getQueryParam(url, 'code');
-	const oauth = new OAuth(new Cookies(req, res));
+	const backendOverride = resolveBackendOverride(req);
+	const oauth = new OAuth(new Cookies(req, res), {
+		siteUrl: backendOverride,
+	});
 	const refreshToken = oauth.getRefreshToken();
 
 	if (!refreshToken && !code) {
@@ -101,7 +132,10 @@ export async function logoutHandler(
 		return;
 	}
 
-	const oauth = new OAuth(new Cookies(req, res));
+	const backendOverride = resolveBackendOverride(req);
+	const oauth = new OAuth(new Cookies(req, res), {
+		siteUrl: backendOverride,
+	});
 	oauth.setRefreshToken(undefined);
 
 	res.statusCode = 205;
