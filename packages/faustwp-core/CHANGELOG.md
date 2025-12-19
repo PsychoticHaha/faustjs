@@ -1,4 +1,10 @@
 # @faustwp/core
+
+## 3.3.4
+
+### Patch Changes
+
+- f9d3ecf: Update glob
 ### Patch Changes
 - 38101b7 : feat: update token validation for preview mode to support multisite wordpress by providing custom site-url through a custom HTTP Header
 
