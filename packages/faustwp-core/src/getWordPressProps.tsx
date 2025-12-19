@@ -10,7 +10,6 @@ import { SEED_QUERY, SEED_QUERY_WITH_LANGUAGE, SeedNode } from './queries/seedQu
 import { debugLog, infoLog } from './utils/log.js';
 import { hooks } from './wpHooks/index.js';
 import { FaustQueries } from './store/FaustContext.js';
-import { hasPolylang } from "./utils/hasPolylang.js";
 
 export const DEFAULT_ISR_REVALIDATE = 60 * 15; // 15 minutes
 
@@ -123,7 +122,7 @@ export async function getWordPressProps(
 		return createNotFound(ctx, revalidate);
 	}
 
-  const isPolylangActive = await hasPolylang();
+	const isPolylangActive = extra?.hasPolylang || false;
   let seedNodeQuery = SEED_QUERY;
 
   if (isPolylangActive) {
