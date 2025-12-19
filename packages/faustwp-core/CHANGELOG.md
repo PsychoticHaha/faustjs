@@ -1,4 +1,8 @@
 # @faustwp/core
+## 3.5.4 
+### Minor version change
+- ec537cb: fix: remove Introspection_For_Page to decrease the number of runtime Graphql queries
+
 ### Patch Changes
 - 38101b7 : feat: update token validation for preview mode to support multisite wordpress by providing custom site-url through a custom HTTP Header
 
