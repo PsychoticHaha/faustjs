@@ -1,5 +1,21 @@
 # @faustwp/block-editor-utils
 
+## 0.3.8
+
+### Patch Changes
+
+- fork/fulldigits: Merged upstream `origin/canary` into the FullDigits fork and upgraded the fork package version to `0.3.8`.
+- 97ec3e8: Publish release after NPM auth changes
+
+## 0.3.7
+
+### Patch Changes
+
+- a726de7: Testing infrastructure improvements
+
+  - Updated Jest configuration to disable coverage collection by default
+  - Added type annotation to document known InnerBlocks.Content compatibility issue across React versions
+
 ## 0.3.6
 
 ### Patch Changes
