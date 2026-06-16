@@ -1,4 +1,8 @@
 # @faustwp/core
+## 3.5.4 
+### Minor version change
+- ec537cb: fix: remove Introspection_For_Page to decrease the number of runtime Graphql queries
+
 
 ## 3.4.1
 
