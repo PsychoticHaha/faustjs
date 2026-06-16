@@ -1,6 +1,14 @@
 # @faustwp/core
-## 3.5.4 
+## 3.5.5
+
+### Patch Changes
+
+- fork/fulldigits: Merged upstream `origin/canary` into the FullDigits fork and upgraded the fork package version to `3.5.5`.
+
+## 3.5.4
+
 ### Minor version change
+
 - ec537cb: fix: remove Introspection_For_Page to decrease the number of runtime Graphql queries
 
 
@@ -8,7 +16,6 @@
 
 ### Patch Changes
 
-- fork/fulldigits: Merged upstream `origin/canary` into the FullDigits fork, keeping the fork package version at `3.4.3` while applying the latest upstream package updates.
 - 10ad814: fix[faustwp-core]: add path, sameSite, secure, and httpOnly flags to removeCookie() to match setCookie() attributes
 - b087ac3: test[faustwp-core]: add test coverage for sitemapIndexPath option in createRootSitemapIndex
 
