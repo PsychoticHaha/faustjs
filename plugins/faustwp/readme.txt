@@ -1,9 +1,9 @@
 === Faust.js ===
-Contributors: antpb, apmatthe, blakewpe, chriswiegman, claygriffiths, colin-murphy, jasonkonen, joefusco, markkelnar, matthewguywright, mindctrl, modernnerd, rfmeier, TeresaGobble, thdespou, wpengine,
+Contributors: antpb, apmatthe, blakewpe, chriswiegman, claygriffiths, colin-murphy, jasonkonen, joefusco, markkelnar, matthewguywright, mindctrl, modernnerd, rfmeier, teresagobble, thdespou, wpengine
 Tags: faustjs, faust, headless, decoupled, composable-architecture
 Requires at least: 5.7
-Tested up to: 6.8.1
-Stable tag: 1.8.4
+Tested up to: 6.9
+Stable tag: 1.8.9
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -48,30 +48,24 @@ Johann Faust was a German printer and was instrumental in the invention of the p
 2. Portfolio, blog, and basic blueprints for headless sites built with Faust.js
 3. A code snippet
 
-plugins/faustwp/.wordpress-org/screenshot-1.png
-plugins/faustwp/.wordpress-org/screenshot-2.png
-plugins/faustwp/.wordpress-org/screenshot-3.png
-
 == Changelog ==
 
-= 1.8.4 =
+= 1.8.9 =
 
 ### Patch Changes
 
-- 5ce074a: Tested Faust on WordPress 6.8.1
-- 8684b83: Fixed issue in content_replacement when site_url() contains port
+- 139479d: Remove the `Update URI: false` header from `faustwp.php` so WordPress checks wordpress.org for plugin updates. This restores wordpress.org as the canonical update channel for new installs. The 1.8.8 security fix (GHSA-q6pm-r77q-qcv3) — include the IV in the token envelope HMAC to prevent authentication bypass — was reported by ParkHyunWoo (@hwpark6804-gif) via Patchstack.
 
-= 1.8.3 =
-
-### Patch Changes
-
-- 089ea0a: Fix for adding assets to the correct release for Github Actions.
-  Small fix for Github actions to upload assets to the correct release
-
-= 1.8.2 =
+= 1.8.8 =
 
 ### Patch Changes
 
-- b1898f8: Fix for adding assets to the correct release for Github Actions.
+- cda00de: fix[faustwp]: include the IV in the token envelope HMAC to prevent authentication bypass via IV bit-flipping (GHSA-q6pm-r77q-qcv3)
+
+= 1.8.7 =
+
+### Patch Changes
+
+- ca1e2f4: fix[faustwp]: update documentation links in settings page to use current URL structure
 
 [View the full changelog](https://github.com/wpengine/faustjs/blob/canary/plugins/faustwp/CHANGELOG.md)
