@@ -1,5 +1,39 @@
 # Faust
 
+## 1.8.9
+
+### Patch Changes
+
+- fork/fulldigits: Merged upstream `origin/canary` into the FullDigits fork and upgraded the plugin version to `1.8.9`.
+- 139479d: Remove the `Update URI: false` header from `faustwp.php` so WordPress checks wordpress.org for plugin updates. This restores wordpress.org as the canonical update channel for new installs. The 1.8.8 security fix (GHSA-q6pm-r77q-qcv3) — include the IV in the token envelope HMAC to prevent authentication bypass — was reported by ParkHyunWoo (@hwpark6804-gif) via Patchstack.
+
+## 1.8.8
+
+### Patch Changes
+
+- cda00de: fix[faustwp]: include the IV in the token envelope HMAC to prevent authentication bypass via IV bit-flipping (GHSA-q6pm-r77q-qcv3)
+
+## 1.8.7
+
+### Patch Changes
+
+- ca1e2f4: fix[faustwp]: update documentation links in settings page to use current URL structure
+
+## 1.8.6
+
+### Patch Changes
+
+- 56dfa51: - Updated `phpstan/phpstan` from 1.10.55 to 1.12.33
+  - Updated `psy/psysh` from v0.12.7 to v0.12.19
+  - Updated `phpunit/phpunit` from 9.6.22 to 9.6.33
+  - Updated `symfony/process` from v6.4.15 to v6.4.33
+
+## 1.8.5
+
+### Patch Changes
+
+- 6bf8a7e: Add WordPress 6.9 to the CI test matrix and update the plugin "Tested up to" header to 6.9.
+
 ## 1.8.4
 
 ### Patch Changes

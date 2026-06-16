@@ -1,5 +1,40 @@
 # @faustwp/cli
 
+## 3.4.1
+
+### Patch Changes
+
+- fork/fulldigits: Merged upstream `origin/canary` into the FullDigits fork and upgraded the fork package version to `3.4.1`.
+- d8b9d2e: fix[faustwp-cli]: detect HTTP Basic Auth on 401 response and show accurate error message instead of misleading secret key mismatch
+
+## 3.3.6
+
+### Patch Changes
+
+- 97ec3e8: Publish release after NPM auth changes
+
+## 3.3.5
+
+### Patch Changes
+
+- a726de7: Testing infrastructure improvements
+  - Updated Jest configuration for better ESM support
+  - Switched to V8 coverage provider
+  - Enhanced health check test with more descriptive error output
+  - Added coverage directory to .eslintignore
+
+## 3.3.4
+
+### Patch Changes
+
+- f9d3ecf: Update glob
+
+## 3.3.3
+
+### Patch Changes
+
+- 17816f7: Improve validateNextWordPressUrl error messages by including HTTP status code and status text, also providing an additional clarity for fatal errors.
+
 ## 3.3.1
 
 ### Patch Changes

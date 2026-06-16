@@ -5,8 +5,17 @@ import { GetServerSidePropsContext, GetStaticPropsContext } from 'next';
 import { addApolloState, getApolloClient } from './client.js';
 import { FaustTemplateProps } from './components/WordPressTemplate.js';
 import { getConfig } from './config/index.js';
-import { getPossibleTemplates, getTemplate } from './getTemplate.js';
-import { SEED_QUERY, SEED_QUERY_WITH_LANGUAGE, SeedNode } from './queries/seedQuery.js';
+import {
+	getPossibleTemplates,
+	getTemplate,
+	isDynamicComponent,
+	loadDynamicComponent,
+} from './getTemplate.js';
+import {
+	SEED_QUERY,
+	SEED_QUERY_WITH_LANGUAGE,
+	SeedNode,
+} from './queries/seedQuery.js';
 import { debugLog, infoLog } from './utils/log.js';
 import { hooks } from './wpHooks/index.js';
 import { FaustQueries } from './store/FaustContext.js';
@@ -89,11 +98,15 @@ export async function getWordPressProps(
 		throw new Error('Templates are required. Please add them to your config.');
 	}
 
-  const { ctx, props, revalidate, extra } = options;
-  const graphqlEndpoint: string | null | undefined = options?.props?.graphqlEndpoint as string || null;
-  // Predefined template is used to override the template for a specific page. for example, if you want to use a specific template for the frontpage.
-  const predefinedTemplate = (options?.props?.predefinedTemplate || null) as string | null | undefined;
-  const currentLocale = (options?.props?.currentLocale ?? ctx.locale) || null;
+	const { ctx, props, revalidate, extra } = options;
+	const graphqlEndpoint: string | null | undefined =
+		(options?.props?.graphqlEndpoint as string) || null;
+	// Predefined template is used to override the template for a specific page. for example, if you want to use a specific template for the frontpage.
+	const predefinedTemplate = (options?.props?.predefinedTemplate || null) as
+		| string
+		| null
+		| undefined;
+	const currentLocale = (options?.props?.currentLocale ?? ctx.locale) || null;
 
 	const client = getApolloClient(null, graphqlEndpoint);
 
@@ -123,11 +136,11 @@ export async function getWordPressProps(
 	}
 
 	const isPolylangActive = extra?.hasPolylang || false;
-  let seedNodeQuery = SEED_QUERY;
+	let seedNodeQuery = SEED_QUERY;
 
-  if (isPolylangActive) {
-    seedNodeQuery = SEED_QUERY_WITH_LANGUAGE;
-  }
+	if (isPolylangActive) {
+		seedNodeQuery = SEED_QUERY_WITH_LANGUAGE;
+	}
 
 	const seedQuery = hooks.applyFilters('seedQueryDocumentNode', seedNodeQuery, {
 		resolvedUrl,
@@ -139,7 +152,7 @@ export async function getWordPressProps(
 	});
 
 	// Since previews only work for client side, we only need to handle nodeByUri instead of both that and contentNode.
-  const seedNode = seedQueryRes?.data?.nodeByUri as SeedNode;
+	const seedNode = seedQueryRes?.data?.nodeByUri as SeedNode;
 
 	debugLog(`Seed Node for resolved url: "${resolvedUrl}": `, seedNode);
 
@@ -147,27 +160,34 @@ export async function getWordPressProps(
 		return createNotFound(ctx, revalidate);
 	}
 
-  const languageSlug = seedNode?.language?.slug;
-  
-  if (languageSlug && languageSlug !== currentLocale) {
-    infoLog(`Seed Node language slug "${languageSlug}" does not match current locale "${currentLocale}".`);
-    return createNotFound(ctx, revalidate);
-  }
+	const languageSlug = seedNode?.language?.slug;
+
+	if (languageSlug && languageSlug !== currentLocale) {
+		infoLog(
+			`Seed Node language slug "${languageSlug}" does not match current locale "${currentLocale}".`,
+		);
+		return createNotFound(ctx, revalidate);
+	}
 
 	infoLog(
 		`Possible templates for resolved url: "${resolvedUrl}":`,
 		getPossibleTemplates(seedNode),
 	);
 
-  const template = templates[predefinedTemplate as string] || getTemplate(seedNode, templates);
+	const unknownTemplate =
+		templates[predefinedTemplate as string] || getTemplate(seedNode, templates);
 
-	if (!template) {
+	if (!unknownTemplate) {
 		return createNotFound(ctx, revalidate);
 	}
 
+	const template = isDynamicComponent(unknownTemplate)
+		? await loadDynamicComponent(unknownTemplate)
+		: unknownTemplate;
+
 	if (template.query && template.queries) {
 		throw new Error(
-			'`Only either `Component.query` or `Component.queries` can be provided, but not both.',
+			'Only either `Component.query` or `Component.queries` can be provided, but not both.',
 		);
 	}
 
