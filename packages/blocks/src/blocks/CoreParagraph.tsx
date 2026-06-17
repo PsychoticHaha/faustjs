@@ -18,7 +18,6 @@ export type CoreParagraphFragmentProps = ContentBlock & {
     direction?: string;
     dropCap?: string;
     gradient?: string;
-    align?: string;
     anchor?: string;
   };
 };
@@ -53,7 +52,6 @@ CoreParagraph.fragments = {
         direction
         dropCap
         gradient
-        align
         anchor
       }
     }
